@@ -1,6 +1,6 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "description": "Shared Renovate preset for the wondering-developer cluster ecosystem. Consumed by all workload repos via `extends: [\"github>wondering-developer/renovate-config\"]`. Handles three digest-pinning schemas across Helm charts + raw k8s manifests. schedule + rebaseWhen (2026-11-21, decided by Sebastian): Renovate creates branches only on Mondays (whole day, Europe/Berlin; a 6-hour window risked a skipped week, because schedule does not trigger a Mend run) and rebases only on conflicts (rebaseWhen conflicted). Reason: November burned 2,000 Actions minutes in week one, ~65 % Renovate, much of it rebase cascades - every merge to main re-ran CI on all open Renovate PRs. Trade-off: a PR that turns red stays red until re-triggered via its Dependency-Dashboard checkbox. Automerge still happens at any time once green. Security: vulnerabilityAlerts bypass the schedule, but only where GitHub raises an advisory (npm, NuGet, Actions); container digest rebuilds have none and now wait up to a week - the Trivy CRITICAL alert is the safety net for those. Repos may override.",
+  "description": "Shared Renovate preset for the wondering-developer cluster ecosystem. Consumed by all workload repos via `extends: [\"github>wondering-developer/renovate-config\"]`. Handles three digest-pinning schemas across Helm charts + raw k8s manifests. schedule + rebaseWhen (2026-11-21, decided by Sebastian): Renovate creates branches only on Mondays (whole day, Europe/Berlin; a 6-hour window risked a skipped week, because schedule does not trigger a Mend run) and rebases only on conflicts (rebaseWhen conflicted). Reason: November burned 2,000 Actions minutes in week one, ~65 % Renovate, much of it rebase cascades - every merge to main re-ran CI on all open Renovate PRs. Trade-off: a PR that turns red stays red until re-triggered via its Dependency-Dashboard checkbox. Automerge still happens at any time once green. Security: vulnerabilityAlerts bypass the schedule, but only where GitHub raises an advisory (npm, NuGet, Actions); container digest rebuilds have none and now wait up to a week - the Trivy CRITICAL alert is the safety net for those. Repos may override. updateNotScheduled false (2026-12-22, decided by Sebastian): schedule alone only gated branch CREATION; open PRs were still updated on every new upstream release. assistent's npm-non-major PR (held open by the non-automerged Agent SDK, released almost daily) re-ran CI 37 times in December, all on in-cluster runners once minutes passed the cap. Now open branches are also updated only on Mondays; automerge of already-green PRs is unaffected.",
   "extends": [
     "config:recommended",
     ":dependencyDashboard",
@@ -16,6 +16,7 @@
     "renovate"
   ],
   "rebaseWhen": "conflicted",
+  "updateNotScheduled": false,
   "schedule": [
     "* * * * 1"
   ],
